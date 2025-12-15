@@ -1,0 +1,75 @@
+  To: J3                                                     J3/25-XXX
+  From: The PP People
+  Subject: Very Rough Edits for FPP: Introduce preprocessing into -007
+  Date: 2025-12-12
+  References: 25-114r2, 25-142r2, 25-176r3
+
+
+  Section 1: Clause 3 terms and definitions
+  =========================================
+
+  * Replace the existing entry for 'lexical token' with the following
+    hierarchy:
+
+    3.95 token
+        item in a source line recognized during source processing
+
+    3.95.1 lexical token
+        keyword, name, literal constant other than a complex literal
+        constant, operator, label, delimiter, comma, =, =>, :, ::, ;,
+        .., or %
+
+     Note 1 to entry: See 6.2.
+
+    3.95.2 preprocessing token (pp-token)
+        token recognized by the preprocessor prior to directive
+        parsing and macro replacement
+
+     Note 1 to entry: See tt.6.pp for the syntactic form of pp-tokens.
+
+
+
+  * Insert an entry for preprocessor and preprocessing in the
+    list in the correct place; 3.109 as of the current draft:
+
+  3.109 preprocessor
+      The processor phase which performs preprocessing.
+
+  3.110 preprocessing
+      A processor-dependent translation phase that accepts pp-tokens as
+      input and emits lexical (processor) tokens as output.
+
+
+
+  Section 2: Clause 6 pp-token syntax
+  ===================================
+
+  * in Clause 6.2.1, append to the existing entry for Tokens
+    the following:
+
+    A preprocessing token (pp-token) is recognized by the preprocessor
+    prior to directive parsing and macro replacement (see tt.6.pp
+    and 3.95.2).
+
+
+
+  * In Clause 6 (lexical tokens), after the introductory text on tokens,
+    add:
+
+    tt.6.pp Preprocessing tokens
+
+    Rtt601 <pp-token> is <identifier>
+                      or <pp-number>
+                      or <pp-character-literal>
+                      or <pp-string-literal>
+                      or one of the single non-blank characters
+                      # ## ( ) [ ] { } , . : ; + - * / % & | ^ ~ ! ? = < >
+
+    Ctt601 A <pp-token> shall not contain white space, nul, or newline
+           characters.
+
+    NOTE 1 A <pp-token> is the unit of text recognized by the preprocessor
+           before directive parsing and macro replacement. After
+           preprocessing completes, the resulting character sequence is
+           interpreted as Fortran tokens under the rules of 6.2.
+
